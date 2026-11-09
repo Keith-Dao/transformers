@@ -28,6 +28,8 @@ select = ["ALL"]
 extend-ignore = [
     # No need for copyright in source code.
     "CPY001",
+    # Prefer using open directly instead of the path method.
+    "PTH123",
 ]
 
 [tool.ruff.lint.per-file-ignores]
