@@ -2,7 +2,7 @@
 
 import torch
 
-from models.layers.attention import MultiHeadAttention
+from transformers.models.layers import attention
 
 
 class DecoderBlock(torch.nn.Module):
@@ -23,9 +23,9 @@ class DecoderBlock(torch.nn.Module):
             The layer normalisation following the feed-forward network.
     """
 
-    masked_self_attention: MultiHeadAttention
+    masked_self_attention: attention.MultiHeadAttention
     masked_self_attention_norm: torch.nn.LayerNorm
-    cross_attention: MultiHeadAttention
+    cross_attention: attention.MultiHeadAttention
     cross_attention_norm: torch.nn.LayerNorm
     feed_forward_network: torch.nn.Sequential
     feed_forward_network_norm: torch.nn.LayerNorm
@@ -43,9 +43,9 @@ class DecoderBlock(torch.nn.Module):
         """
         super().__init__()
 
-        self.masked_self_attention = MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
+        self.masked_self_attention = attention.MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
         self.masked_self_attention_norm = torch.nn.LayerNorm(in_features)
-        self.cross_attention = MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
+        self.cross_attention = attention.MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
         self.cross_attention_norm = torch.nn.LayerNorm(in_features)
         self.feed_forward_network = torch.nn.Sequential(
             torch.nn.Linear(in_features, expansion_dimensions),

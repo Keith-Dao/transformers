@@ -4,8 +4,8 @@ import pytest
 import torch
 import torch.testing
 
-from models.layers.attention import MultiHeadAttention, scaled_dot_product_attention
 from tests import constants
+from transformers.models.layers.attention import MultiHeadAttention, scaled_dot_product_attention
 
 
 @pytest.mark.parametrize("device", constants.DEVICES)

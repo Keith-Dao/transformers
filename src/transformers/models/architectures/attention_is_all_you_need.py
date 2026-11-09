@@ -5,8 +5,7 @@ import dataclasses
 import torch
 import torch.nn
 
-import models.blocks
-import models.layers
+from transformers.models import blocks, layers
 
 
 @dataclasses.dataclass(frozen=True)
@@ -82,8 +81,8 @@ class Encoder(torch.nn.Module):
     """
 
     embedding: torch.nn.Linear
-    positional_encoder: models.layers.SinusoidalPositionalEncoder
-    encoder_blocks: torch.nn.ModuleList[models.blocks.EncoderBlock]
+    positional_encoder: layers.SinusoidalPositionalEncoder
+    encoder_blocks: torch.nn.ModuleList[blocks.EncoderBlock]
 
     def __init__(
         self,
@@ -95,14 +94,14 @@ class Encoder(torch.nn.Module):
         """Initialises the encoder."""
         super().__init__()
         self.embedding = torch.nn.Linear(in_features=vocab_size, out_features=embedding_dimensions)
-        self.positional_encoder = models.layers.SinusoidalPositionalEncoder(
+        self.positional_encoder = layers.SinusoidalPositionalEncoder(
             in_features=embedding_dimensions,
             max_sequence_length=positional_encoder_config.max_sequence_length,
             dropout_rate=positional_encoder_config.dropout_rate,
         )
         self.encoder_blocks = torch.nn.ModuleList(
             [
-                models.blocks.EncoderBlock(
+                blocks.EncoderBlock(
                     in_features=embedding_dimensions,
                     attention_heads=encoder_blocks_config.attention_heads,
                     expansion_dimensions=encoder_blocks_config.expansion_dimensions,
@@ -159,8 +158,8 @@ class Decoder(torch.nn.Module):
     """
 
     embedding: torch.nn.Linear
-    positional_encoder: models.layers.SinusoidalPositionalEncoder
-    decoder_blocks: torch.nn.ModuleList[models.blocks.DecoderBlock]
+    positional_encoder: layers.SinusoidalPositionalEncoder
+    decoder_blocks: torch.nn.ModuleList[blocks.DecoderBlock]
     output_projection: torch.nn.Linear
 
     def __init__(
@@ -173,14 +172,14 @@ class Decoder(torch.nn.Module):
         """Initialises the decoder."""
         super().__init__()
         self.embedding = torch.nn.Linear(in_features=vocab_size, out_features=embedding_dimensions)
-        self.positional_encoder = models.layers.SinusoidalPositionalEncoder(
+        self.positional_encoder = layers.SinusoidalPositionalEncoder(
             in_features=embedding_dimensions,
             max_sequence_length=positional_encoder_config.max_sequence_length,
             dropout_rate=positional_encoder_config.dropout_rate,
         )
         self.decoder_blocks = torch.nn.ModuleList(
             [
-                models.blocks.DecoderBlock(
+                blocks.DecoderBlock(
                     in_features=embedding_dimensions,
                     attention_heads=decoder_blocks_config.attention_heads,
                     expansion_dimensions=decoder_blocks_config.expansion_dimensions,

@@ -4,14 +4,14 @@ import pytest
 import torch
 import torch.testing
 
-from models.architectures.attention_is_all_you_need import (
+from tests import constants
+from transformers.models.architectures.attention_is_all_you_need import (
     Decoder,
     DecoderBlocksConfig,
     Encoder,
     EncoderBlocksConfig,
     PositionalEncoderConfig,
 )
-from tests import constants
 
 
 @pytest.fixture
