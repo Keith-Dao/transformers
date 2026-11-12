@@ -16,9 +16,13 @@ handlers:
     class: "logging.StreamHandler"
     formatter: "default"
     stream: "ext://sys.stderr"
+  queue:
+    (): "transformers.core.logging.handlers.auto_queue_handler.AutoQueueHandler"
+    handlers:
+      - "stderr"
 
 loggers:
   root:
     level: DEBUG
     handlers:
-      - stderr
+      - queue
