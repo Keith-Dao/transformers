@@ -8,13 +8,29 @@ formatters:
     format: "{asctime} | {levelname:<8} | {name}:{funcName}:{lineno} - {message}"
     datefmt: "%Y-%m-%dT%H:%M:%S%z"
     style: "{"
+  ansi:
+    (): "transformers.core.logging.formatters.ansi_formatter.ANSIFormatter"
+    format: >
+      <green.foreground | BOLD>{asctime}</all>
+      | <level>{levelname:<8}</all>
+      | <cyan.foreground>{name}</all>:<cyan.foreground>{funcName}</all>:<cyan.foreground>{lineno}</all>
+      - <level>{message}</all>
+    datefmt: "%Y-%m-%dT%H:%M:%S%z"
+    style: "{"
+    enable_styling: True
+    logging_level_to_style:
+      debug: blue.foreground | bold
+      info: bold
+      warning: yellow.foreground | bold
+      error: red.foreground | bold
+      critical: red.background | white.foreground | bold
 
 filters: {}
 
 handlers:
   stderr:
     class: "logging.StreamHandler"
-    formatter: "default"
+    formatter: "ansi"
     stream: "ext://sys.stderr"
   queue:
     (): "transformers.core.logging.handlers.auto_queue_handler.AutoQueueHandler"
