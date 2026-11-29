@@ -2,13 +2,7 @@ version: 1
 disable_existing_loggers: false
 
 formatters:
-  simple:
-    format: "%(levelname)s: %(message)s"
-  default:
-    format: "{asctime} | {levelname:<8} | {name}:{funcName}:{lineno} - {message}"
-    datefmt: "%Y-%m-%dT%H:%M:%S%z"
-    style: "{"
-  ansi:
+  styled: &styled_config
     (): "transformers.core.logging.formatters.ansi_formatter.ANSIFormatter"
     format: >
       <green.foreground | BOLD>{asctime}</all>
@@ -24,13 +18,17 @@ formatters:
       warning: yellow.foreground | bold
       error: red.foreground | bold
       critical: red.background | white.foreground | bold
+  unstyled:
+    <<: *styled_config
+    enable_styling: False
 
 filters: {}
 
 handlers:
   stderr:
-    class: "logging.StreamHandler"
-    formatter: "ansi"
+    (): "transformers.core.logging.handlers.ansi_handler.ANSIHandler"
+    styled_formatter: "cfg://formatters.styled"
+    unstyled_formatter: "cfg://formatters.unstyled"
     stream: "ext://sys.stderr"
   queue:
     (): "transformers.core.logging.handlers.auto_queue_handler.AutoQueueHandler"
