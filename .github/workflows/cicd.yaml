@@ -78,11 +78,11 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies (${{ needs.config.outputs.base_python_version }})
-        if: matrix.python-version == ${{ needs.config.outputs.base_python_version }}
+        if: matrix.python-version == needs.config.outputs.base_python_version
         run: uv sync --locked --all-extras --dev
 
       - name: Install dependencies (Not ${{ needs.config.outputs.base_python_version }})
-        if: matrix.python-version != ${{ needs.config.outputs.base_python_version }}
+        if: matrix.python-version != needs.config.outputs.base_python_version
         run: uv sync --upgrade --all-extras --dev
 
       - name: Run tests
