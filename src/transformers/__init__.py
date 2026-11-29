@@ -1,1 +1,1 @@
-"""This module contains the transformer pipeline."""
+"""This package contains the transformers."""

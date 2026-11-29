@@ -2,7 +2,7 @@
 
 import torch
 
-from models.layers.attention import MultiHeadAttention
+from transformers.models.layers import attention
 
 
 class EncoderBlock(torch.nn.Module):
@@ -19,7 +19,7 @@ class EncoderBlock(torch.nn.Module):
             The layer normalisation following the feed-forward network.
     """
 
-    multihead_attention: MultiHeadAttention
+    multihead_attention: attention.MultiHeadAttention
     multihead_attention_norm: torch.nn.LayerNorm
     feed_forward_network: torch.nn.Sequential
     feed_forward_network_norm: torch.nn.LayerNorm
@@ -37,7 +37,7 @@ class EncoderBlock(torch.nn.Module):
         """
         super().__init__()
 
-        self.multihead_attention = MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
+        self.multihead_attention = attention.MultiHeadAttention(in_features=in_features, num_heads=attention_heads)
         self.multihead_attention_norm = torch.nn.LayerNorm(in_features)
         self.feed_forward_network = torch.nn.Sequential(
             torch.nn.Linear(in_features, expansion_dimensions),

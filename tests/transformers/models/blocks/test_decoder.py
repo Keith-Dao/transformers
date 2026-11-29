@@ -4,8 +4,8 @@ import pytest
 import torch
 import torch.testing
 
-from models.blocks.decoder import DecoderBlock
 from tests import constants
+from transformers.models.blocks.decoder import DecoderBlock
 
 
 @pytest.fixture

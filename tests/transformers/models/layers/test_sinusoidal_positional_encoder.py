@@ -4,8 +4,8 @@ import pytest
 import torch
 import torch.testing
 
-from models.layers.sinusoidal_positional_encoder import SinusoidalPositionalEncoder
 from tests import constants
+from transformers.models.layers.sinusoidal_positional_encoder import SinusoidalPositionalEncoder
 
 
 @pytest.fixture

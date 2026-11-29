@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASE_PYTHON_VERSION: "3.14"
-      PYTHON_VERSIONS: '["3.14, "3.15"]'
+      PYTHON_VERSIONS: '["3.14", "3.15"]'
       UV_VERSION: "0.13.6"
     outputs:
       base_python_version: ${{ env.BASE_PYTHON_VERSION }}
@@ -28,8 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - config
-    permissions:
-      contents: write
 
     steps:
       - uses: actions/checkout@v7
@@ -54,11 +52,6 @@ jobs:
 
       - name: Run pyrefly
         run: uv run pyrefly check
-
-      - name: Commit changes
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: "style: auto-format codebase."
 
   test:
     runs-on: ${{ matrix.os }}
@@ -85,12 +78,24 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies (${{ needs.config.outputs.base_python_version }})
-        if: matrix.python-version == ${{ needs.config.outputs.base_python_version }}
+        if: matrix.python-version == needs.config.outputs.base_python_version
         run: uv sync --locked --all-extras --dev
 
       - name: Install dependencies (Not ${{ needs.config.outputs.base_python_version }})
-        if: matrix.python-version != ${{ needs.config.outputs.base_python_version }}
+        if: matrix.python-version != needs.config.outputs.base_python_version
         run: uv sync --upgrade --all-extras --dev
 
       - name: Run tests
         run: uv run pytest
+
+  test-check:
+    runs-on: ubuntu-latest
+    needs:
+      - test
+    if: always()
+    steps:
+      - name: Check if any tests failed.
+        if: needs.test.result != 'success'
+        run: |
+          echo Test failed with: ${{ needs.test.result }}
+          exit 1

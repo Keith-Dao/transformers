@@ -7,9 +7,6 @@ authors = [{ name = "Keith Dao", email = "keith.dao.248@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = ["datasets>=5.0.1", "torch>=2.13.0"]
 
-[project.scripts]
-transformers = "transformers:main"
-
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
@@ -31,6 +28,8 @@ select = ["ALL"]
 extend-ignore = [
     # No need for copyright in source code.
     "CPY001",
+    # Prefer using open directly instead of the path method.
+    "PTH123",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -46,6 +45,9 @@ extend-ignore = [
     # Positional boolean arguments are fine for unit tests.
     "FBT001",
 ]
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = true
 
 [tool.ruff.lint.isort]
 force-sort-within-sections = true
